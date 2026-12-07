@@ -1,6 +1,6 @@
 # astack
 
-Selected engineering workflows from Lauren Tan’s [pstack](https://github.com/cursor/plugins/tree/ca782ed8b3c2c521cead8e1720d55c3a5dbf2347/pstack), adapted for Amp under the [MIT license](LICENSE). Each skill works on its own, and [poteto-mode](.agents/skills/poteto-mode/SKILL.md) orchestrates them.
+Selected engineering workflows from Lauren Tan’s [pstack](https://github.com/cursor/plugins/tree/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack), adapted for Amp under the [MIT license](LICENSE). Each skill works on its own, and [poteto-mode](.agents/skills/poteto-mode/SKILL.md) orchestrates them.
 
 ## Install
 
@@ -60,6 +60,7 @@ Amp follows the workflow for later requests while the instruction is in context.
 | create-verification-skill + maintain-verification-skill | [maintaining-verification-recipes](.agents/skills/maintaining-verification-recipes/SKILL.md) | Create or audit reusable instructions for driving the real app. |
 | arena | [comparing-candidates](.agents/skills/comparing-candidates/SKILL.md) | Compare independent attempts at the same task on request. |
 | figure-it-out + show-me-your-work | [recording-decisions](.agents/skills/recording-decisions/SKILL.md) | Preserve the evidence behind investigation decisions. |
+| no-comments + Comment Sicko agent | [stripping-comments](.agents/skills/stripping-comments/SKILL.md) | Have a fresh subagent strip comments before review, then fix what they hid. |
 | typescript-best-practices | [reviewing-typescript-models](.agents/skills/reviewing-typescript-models/SKILL.md) | Find type contracts that admit values their callers cannot handle. |
 | All 24 `principle-*` skills | [applying-engineering-principles](.agents/skills/applying-engineering-principles/SKILL.md) | Apply a named principle to a concrete engineering decision. |
 

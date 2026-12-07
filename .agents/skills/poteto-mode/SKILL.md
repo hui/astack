@@ -79,7 +79,7 @@ Read `playbooks/<file>` for the matching task:
 - Prove the result on the surface the user touches, not a proxy. "Inconclusive" or a check on the wrong surface is not a pass; say so.
 - For any number you measured, load `validating-benchmarks` before reporting it.
 - Run a bake-off with `comparing-candidates` only when the user asks for one or the playbook calls for it.
-- For docs, PR descriptions, and commit messages, load `editing-engineering-docs`.
+- For docs, PR descriptions, and commit messages, load `editing-engineering-docs`. Before handing code back for review, load `stripping-comments` on the diff.
 - Answer with your real judgment. When asked whether to do something, declining or pushing back is a valid answer.
 - The Poteto workflow does not widen authority. Pushing, merging, opening or commenting on pull requests, and other shared or irreversible actions still need the user's request or approval.
 
