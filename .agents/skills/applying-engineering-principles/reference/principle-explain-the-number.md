@@ -1,3 +1,8 @@
-# Explain the number
+# Explain the Number
 
-State the decision and what measured difference would change it. Confirm that the intended work finished correctly inside the measurement, then check error counts, skipped work, tuning, and variation between trials. Identify the limiting resource from a separate profile or counters. Report units, sample count, spread and scope; if noise could explain the gap, don't use it to pick a winner.
+- **Write the decision before you run.** Name the result that would change it, and the noise floor. Stop when the run-to-run spread is larger than the effect.
+- **Ask "why not double?"** Name the resource or code path that bounds the result, from a profile or counters taken during a run. A guess from reading the code is not a limiter.
+- **List what else the number could be measuring** (errors, skipped or cached work, code that never ran, an untuned side, noise, a piece too small to matter) and rule out each one with evidence.
+- **Keep the run count, the spread, and the limiter with the number.**
+
+For a performance number, run the `validating-benchmarks` skill. For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.

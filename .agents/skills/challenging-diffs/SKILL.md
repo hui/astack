@@ -3,6 +3,28 @@ name: challenging-diffs
 description: Challenges a proposed patch with counterexamples when asked for an adversarial diff review.
 ---
 
-For each plausible objection, state a reachable input, the expected contract, and the predicted wrong result. Read unchanged callers too. Try to disprove the objection with a focused local check or a trace through the exact revision. A pre-existing failure is not a regression introduced by the patch: compare the base when attribution matters.
+# Interrogate
 
-Lead with confirmed findings, each tied to the affected line, consequence, and smallest correction. Mark unresolved hypotheses separately and name the evidence missing. Several reviewers repeating a suspicion is not confirmation. Keep review read-only unless the user also asked for fixes.
+Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not apply fixes.
+
+## Frame
+
+The scope is what the user names. Otherwise it is the branch diff from its merge base with the base branch, through the working tree. State the intent in your own words from the user's message, the commits, and the PR description. Ask the user when the intent is unclear.
+
+## Fan out
+
+Run Phase A steps 3 and 4 and Phase B of `comparing-candidates`, with three changes. Use the reviewer model(s) (Poteto's reviewer setup, or the models the user requested from `list_agent_modes`; use `Task` with `mode: "async"` when running on the current thread's model, or `create_thread` with `upload_thread_file` when using separate models/vendors). Copy or upload the scope's uncommitted changes into each adversary's isolated location. In place of the candidate task and rationale, give each adversary the scope, the intent, and this brief:
+
+> Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own workspace. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
+
+## Verify
+
+Verify each finding per `comparing-candidates` Phase F by rerunning its command. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause.
+
+Skip Phases C, D, and E of `comparing-candidates`. Adversaries find different failures, so the verdict keeps every verified finding, not one adversary's list.
+
+## Output
+
+- **Intent**: the restatement.
+- **Findings**: for each verified finding, the command, its output, how it breaks the intent, and the adversaries that found it. Say "no verified findings" when none survive.
+- **Dropped**: for each adversary, the count of dropped findings and why.

@@ -1,3 +1,9 @@
-# Type system discipline
+# Type System Discipline
 
-Identify a specific invalid value that currently compiles. Encode the distinction where the value is created: use variants for exclusive states, distinct types for easily swapped identifiers, and types derived from an authoritative schema rather than synchronized copies. Validate untrusted input before constructing the type. Check that a bad construction fails and a nearby valid one still works.
+Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
+
+- **Brand semantic primitives.** If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.
+- **External data is untyped until parsed.** JSON, RPC payloads, CLI args, config, environment variables, and database rows go through a parse function at the boundary that returns the typed model.
+- **Derive types from authoritative schemas.** When a schema file owns a shape, derive the type from it instead of hand-rolling a parallel one.
+
+For TypeScript syntax, see the `reviewing-typescript-models` skill.

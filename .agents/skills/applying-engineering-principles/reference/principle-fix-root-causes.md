@@ -1,3 +1,8 @@
-# Fix root causes
+# Fix Root Causes
 
-Reproduce the symptom and trace back to the first wrong decision. If the triggering state is legitimate, handle it at the consumer that misread it. If the state should never exist, fix its producer instead of suppressing the error downstream. Rerun the reproduction and a nearby legitimate case to show the fix did not merely hide the symptom.
+Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
+
+- Reproduce first. Ask "why" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state.
+- Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
+- Fix the pattern, not the instance. Find every place with the same fault.
+- If the deciding fact took a deep dig, propose the cheap, always-on signal that would have shown it at first look.

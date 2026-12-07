@@ -1,3 +1,5 @@
-# Separate before serializing shared state
+# Separate Before Serializing Shared State
 
-Ask whether concurrent writers are publishing independent facts. If so, give each its own key, file or branch and combine at read time. Updating different fields of one read-modify-write file still risks lost updates. If a single shared invariant is necessary, enforce it with a transaction, compare-and-swap, lock or single owner; instructions to take turns are not a lock.
+When concurrent actors might write the same file, branch, key, or object, first ask whether they need one shared object or are publishing independent facts. Default to giving each actor its own file, key, branch, or state directory, and merge only where the state is read. Two workers writing their own field into one `state.json` is still shared mutation.
+
+Only when one shared write target is a real invariant, serialize access structurally (a lockfile, a single writer, sequential phases, compare-and-swap). Instructions are not concurrency control, and "we need a lock" is a smell to check first.

@@ -1,3 +1,9 @@
-# Never block on the human
+# Never Block on the Human
 
-For an in-scope, reversible local choice, use project evidence, proceed, and report the assumption if it affects the result. Keep working on independent local steps while an external action is blocked. Reversibility alone does not authorize changing shared state: ask before pushing, publishing, contacting others, deploying or taking an irreversible action unless that specific action was authorized. Ask about product intent when different answers would change the requested outcome.
+The human supervises asynchronously. Agents must stay unblocked. Make reasonable decisions, proceed, and let the human course-correct after the fact. Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.
+
+- Proceed, then present. Do the work, show the result. Don't ask "should I do X?" Do X, explain why.
+- Make the system self-healing. When you notice a problem, log it and fix it in the next round.
+- Irreversible actions (force-push, delete production data, send external messages) still require confirmation.
+- Reversible actions (write code, edit notes, split tasks) should proceed without blocking.
+- Product direction comes from the human. Execution should not block.

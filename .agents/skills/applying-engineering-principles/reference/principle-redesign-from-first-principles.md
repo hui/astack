@@ -1,3 +1,10 @@
-# Redesign from first principles
+# Redesign From First Principles
 
-When a new requirement forces workarounds in several places, sketch what the API and ownership would look like if that requirement had existed from day one. Compare the sketch with the current design at real callers. Use the difference to identify the smallest coherent change, deliver it in verifiable steps, and update affected contracts. The sketch is a diagnostic, not permission for an unrelated rewrite.
+When integrating a change, don't bolt it onto the existing design. Redesign as if the requirement had been a foundational assumption from the start.
+
+- Read all affected files and understand the current design
+- Ask: "if we were writing this from scratch with this new requirement, what would we build?"
+- Propagate the change through every reference: types, docs, examples, rationale sections
+- Think about the whole redesign, then deliver it incrementally
+
+This is the method for preserving option value when integrating changes into an existing design.

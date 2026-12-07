@@ -1,3 +1,4 @@
-# Laziness protocol
+# Laziness Protocol
 
-Trace repeated decisions to their source. Compare changing that owner once with adding adapters or conditionals at every caller. Choose the smallest change that satisfies the whole contract, including its edge cases; deleting code is not a win if it pushes the same decision onto consumers.
+- **Consolidate decisions.** Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
+- **Minimize the diff.** Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.

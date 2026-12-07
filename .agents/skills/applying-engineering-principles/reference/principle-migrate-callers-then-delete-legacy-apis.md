@@ -1,3 +1,8 @@
-# Migrate callers, then delete legacy APIs
+# Migrate Callers Then Delete Legacy APIs
 
-Use a coordinated replacement when you control all callers and can update them together. Check non-code consumers too: persisted data, configuration, older clients and published integrations do not appear in a symbol search. Move the callers and contract tests, verify the new route, then remove the old one. If independently deployed callers still need it, plan a compatibility window instead.
+- Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details
+
+**When this applies:**
+- No external users depend on backward compatibility
+- The project can absorb coordinated breaking changes
+- The new API is part of a simplification or refactor initiative

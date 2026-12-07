@@ -3,6 +3,8 @@ name: sketching-interfaces
 description: Compares caller-facing API shapes when designing a feature that crosses module boundaries.
 ---
 
-Start with one actual caller and the data it already owns. Sketch its call under two plausible designs, including what happens on failure or retry. Identify who creates, updates, and disposes of each piece of state. Compare the knowledge each design forces onto the caller, not just the number of parameters.
+# Architect
 
-Recommend one signature and the module that should own it. Show the caller before the internals. If the existing API already expresses the operation, count keeping it as a design. For a design-only request, leave the sketch in the reply.
+Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
+
+For a large or contested design, load `comparing-candidates` instead of sketching alone.

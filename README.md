@@ -52,14 +52,14 @@ Amp follows the workflow for later requests while the instruction is in context.
 | tdd | [reproducing-regressions](.agents/skills/reproducing-regressions/SKILL.md) | Watch the regression test fail before fixing the bug. |
 | interrogate | [challenging-diffs](.agents/skills/challenging-diffs/SKILL.md) | Test concrete objections to a patch. |
 | swarm | [partitioning-work](.agents/skills/partitioning-work/SKILL.md) | Divide a requested parallel task by independent ownership. |
-| technical-writing + unslop | [editing-engineering-docs](.agents/skills/editing-engineering-docs/SKILL.md) | Edit a draft around what its reader must do or decide. |
-| reframe | [reframing-problems](.agents/skills/reframing-problems/SKILL.md) | Turn an ambiguous idea into a testable brief. |
+| technical-writing + unslop | [editing-engineering-docs](.agents/skills/editing-engineering-docs/SKILL.md) | Write technical docs with Diátaxis, Google style, STE, Global English, and unslop rules. |
+| reframe | [reframing-problems](.agents/skills/reframing-problems/SKILL.md) | Teach expert terms for what you’re building and rewrite your description with them. |
 | benchmark-checklist | [validating-benchmarks](.agents/skills/validating-benchmarks/SKILL.md) | Check whether a performance comparison supports its claim. |
 | correct | [preventing-repeat-mistakes](.agents/skills/preventing-repeat-mistakes/SKILL.md) | Find a guard that would have caught a recurring mistake. |
 | recall | [resuming-topic-work](.agents/skills/resuming-topic-work/SKILL.md) | Recover decisions across threads and verify what actually landed. |
 | create-verification-skill + maintain-verification-skill | [maintaining-verification-recipes](.agents/skills/maintaining-verification-recipes/SKILL.md) | Create or audit reusable instructions for driving the real app. |
 | arena | [comparing-candidates](.agents/skills/comparing-candidates/SKILL.md) | Compare independent attempts at the same task on request. |
-| figure-it-out + show-me-your-work | [recording-decisions](.agents/skills/recording-decisions/SKILL.md) | Preserve the evidence behind investigation decisions. |
+| figure-it-out + show-me-your-work | [recording-decisions](.agents/skills/recording-decisions/SKILL.md) | Keep an auditable TSV decision trail and design playbooks for long runs. |
 | no-comments + Comment Sicko agent | [stripping-comments](.agents/skills/stripping-comments/SKILL.md) | Have a fresh subagent strip comments before review, then fix what they hid. |
 | typescript-best-practices | [reviewing-typescript-models](.agents/skills/reviewing-typescript-models/SKILL.md) | Find type contracts that admit values their callers cannot handle. |
 | All 24 `principle-*` skills | [applying-engineering-principles](.agents/skills/applying-engineering-principles/SKILL.md) | Apply a named principle to a concrete engineering decision. |
